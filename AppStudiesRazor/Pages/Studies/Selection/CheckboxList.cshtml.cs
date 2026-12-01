@@ -33,9 +33,12 @@ namespace WebAppStudies.Pages
         [BindProperty]
         public List<FamousQuoteChkd> Quotes2 { get; set; } = new List<FamousQuoteChkd>();
 
+        [BindProperty]
+        public Dictionary<Guid, FamousQuoteChkd> Quotes3 { get; set; } = new();
 
         public List<FamousQuote> SelectedQuotes1 { get; set; } = new List<FamousQuote>();
         public List<FamousQuote> SelectedQuotes2 { get; set; } = new List<FamousQuote>();
+        public List<FamousQuote> SelectedQuotes3 { get; set; } = new List<FamousQuote>();
 
         //Will execute on a Get request
         public IActionResult OnGet()
@@ -43,6 +46,9 @@ namespace WebAppStudies.Pages
             //Use the Service
             Quotes1 = _service.ReadQuotes().Take(3).Select(q => new FamousQuoteChkd(q) { Checked = false }).ToList();
             Quotes2 = _service.ReadQuotes().TakeLast(3).Select(q => new FamousQuoteChkd(q) { Checked = false }).ToList();
+            Quotes3 = _service.ReadQuotes().TakeLast(3)
+                .Select(q => new FamousQuoteChkd(q) { Checked = false })
+                .ToDictionary(q => q.QuoteId);
 
             return Page();
         }
@@ -53,6 +59,7 @@ namespace WebAppStudies.Pages
             //Get only the checked quotes
             var selQuoteIds1 = Quotes1.Where(q => q.Checked).Select(q => q.QuoteId).ToList();
             var selQuoteIds2 = Quotes2.Where(q => q.Checked).Select(q => q.QuoteId).ToList();
+            var selQuoteIds3 = Quotes3.Values.Where(q => q.Checked).Select(q => q.QuoteId).ToList();
 
             //use the service to find the quote according to selected quote id
             var _quotes = _service.ReadQuotes();
@@ -60,6 +67,7 @@ namespace WebAppStudies.Pages
             //Get the checked quotes
             SelectedQuotes1 = _quotes.Where(q => selQuoteIds1.Contains(q.QuoteId)).ToList();
             SelectedQuotes2 = _quotes.Where(q => selQuoteIds2.Contains(q.QuoteId)).ToList();
+            SelectedQuotes3 = _quotes.Where(q => selQuoteIds3.Contains(q.QuoteId)).ToList();
 
 
             return Page();

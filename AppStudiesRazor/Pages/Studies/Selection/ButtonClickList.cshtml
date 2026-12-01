@@ -75,6 +75,30 @@
                 </div>
             </div>
         }
+        <div class="row mb-2 text-center">
+            <div class="col-md-12 themed-grid-head-col">
+                Non-sequential list as dictionary
+            </div>
+        </div>
+        @foreach (var item in Model.Quotes3)
+        {
+            <div class="row mb-2 text-center">
+                <input type="hidden" asp-for="Quotes3[item.Key].QuoteId" />
+                <input type="hidden" asp-for="Quotes3[item.Key].Quote" />
+                <input type="hidden" asp-for="Quotes3[item.Key].Author" />
+
+                <div class="col-md-10 themed-grid-col">
+                    @item.Value.Quote
+                    <div class="col-md-16  text-end">@item.Value.Author</div>
+                </div>
+                <div class="col-md-2 themed-grid-col">
+                    <button type="submit" class="btn btn-success btn-sm m-1"
+                            data-seido-selected-item-id="@item.Key">
+                        Select
+                    </button>
+                </div>
+            </div>
+        }
     </form>
     <div class="row mb-2 text-center">
         <div class="col-md-10 themed-grid-head-col">

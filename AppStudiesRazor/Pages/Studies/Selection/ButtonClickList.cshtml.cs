@@ -28,6 +28,8 @@ namespace WebAppStudies.Pages
         [BindProperty]
         public List<FamousQuote> Quotes2 { get; set; } = new List<FamousQuote>();
 
+        [BindProperty]
+        public Dictionary<Guid, FamousQuote> Quotes3 { get; set; } = new();
 
         //Will execute on a Get request
         public IActionResult OnGet()
@@ -35,6 +37,7 @@ namespace WebAppStudies.Pages
             //Use the Service
             Quotes1 = _service.ReadQuotes().Take(3).ToList();
             Quotes2 = _service.ReadQuotes().TakeLast(3).ToList();
+            Quotes3 = _service.ReadQuotes().TakeLast(3).ToDictionary(q => q.QuoteId);
 
             return Page();
         }

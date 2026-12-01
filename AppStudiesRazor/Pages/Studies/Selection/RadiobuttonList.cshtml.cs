@@ -24,14 +24,19 @@ namespace WebAppStudies.Pages
         public Guid? SelectedQuoteId1 { get; set; } = null;
         [BindProperty]
         public Guid? SelectedQuoteId2 { get; set; } = null;
+        [BindProperty]
+        public Guid? SelectedQuoteId3 { get; set; } = null;
 
         [BindProperty]
         public List<FamousQuote> Quotes1 { get; set; } = new List<FamousQuote>();
         [BindProperty]
         public List<FamousQuote> Quotes2 { get; set; } = new List<FamousQuote>();
+        [BindProperty]
+        public Dictionary<Guid, FamousQuote> Quotes3 { get; set; } = new();
 
         public FamousQuote SelectedQuote1 { get; set; } = null;
         public FamousQuote SelectedQuote2 { get; set; } = null;
+        public FamousQuote SelectedQuote3 { get; set; } = null;
 
 
         //Will execute on a Get request
@@ -40,6 +45,7 @@ namespace WebAppStudies.Pages
             //Use the Service
             Quotes1 = _service.ReadQuotes().Take(3).ToList();
             Quotes2 = _service.ReadQuotes().TakeLast(3).ToList();
+            Quotes3 = _service.ReadQuotes().TakeLast(3).ToDictionary(q => q.QuoteId);
 
             return Page();
         }
@@ -55,6 +61,11 @@ namespace WebAppStudies.Pages
             if (SelectedQuoteId2 != null)
             {
                 SelectedQuote2 = _service.ReadQuote(SelectedQuoteId2.Value);
+            }
+
+            if (SelectedQuoteId3 != null)
+            {
+                SelectedQuote3 = _service.ReadQuote(SelectedQuoteId3.Value);
             }
 
             return Page();
