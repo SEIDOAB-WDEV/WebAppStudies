@@ -45,6 +45,11 @@ namespace WebAppStudies.Pages
             return Page();
         }
 
+        public IActionResult OnPostEdit2(Guid id)
+        {
+            Message = $"PostEdit2handler fired: {id}";
+            return Page();
+        }
         public IActionResult OnPostView(string name, Guid vid)
         {
             Message = $"PostView handler fired: {name}, {vid}";
