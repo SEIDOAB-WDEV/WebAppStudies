@@ -78,7 +78,8 @@
                             <label asp-for="QuotesIM[k].EditAuthor">author</label>
                         </div>
                         <div class="form-floating col-md-2 themed-grid-col">
-                            <button type="submit" asp-page-handler="Edit" class="btn btn-success btn-sm m-1">
+                            <button type="submit" asp-page-handler="Edit" class="btn btn-success btn-sm m-1"
+                            data-seido-selected-item-id="@Model.QuotesIM[k].QuoteId">
                                 Ok
                             </button>
                         </div>
