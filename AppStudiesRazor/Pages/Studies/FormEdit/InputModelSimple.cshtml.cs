@@ -70,6 +70,7 @@ namespace WebAppStudies.Pages
                 model = _service.CreateQuote(model);
 
                 QuoteIM = new FamousQuoteIM(model);
+                PageHeader = "Create a new quote";
             }
             else
             {
@@ -82,9 +83,9 @@ namespace WebAppStudies.Pages
                 model = _service.UpdateQuote(model);
                 
                 QuoteIM = new FamousQuoteIM(model);
+                PageHeader = "Edit details of a quote";
             }
 
-            PageHeader = "Edit details of a quote";
             return Page();
         }
 
